@@ -1,8 +1,0 @@
-fastapi
-uvicorn[standard]
-jinja2
-python-multipart
-psycopg[binary,pool]
-pydantic-settings
-argon2-cffi
-pyjwt
