@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}Home · Water Supply Admin{% endblock %}
+
+{% block content %}
+{% from "_home.html" import tile %}
+
+{% macro metric(value, label, prefix='') %}
+<div class="metric"><span class="stock-num">{{ prefix }}{{ '{:,.0f}'.format(value|float) }}</span><span class="muted">{{ label }}</span></div>
+{% endmacro %}
+
+{# Edit URLs here once if a tile points to the wrong page. #}
+{% set links = {
+  'batches':  '/production',
+  'caps':     '/production',
+  'run':      '/delivery-entry',
+  'logged':   '/delivery-entry/logged',
+  'payments': '/payments',
+  'reports':  '/reports',
+  'audit':    '/audit'
+} %}
+
+{% set is_admin   = 'data_admin' in user.roles %}
+{% set can_entry  = is_admin or 'data_entry' in user.roles %}
+{% set can_plant  = is_admin or 'plant_supervisor' in user.roles %}
+{% set can_report = is_admin or 'analyst' in user.roles or 'plant_supervisor' in user.roles %}
+
+<h1>Home</h1>
+
+<div class="home">
+  <div class="home-main">
+
+    <div class="flow">
+      {% if can_plant %}
+      <section class="stage" aria-labelledby="st-plant">
+        <h2 id="st-plant">Plant</h2>
+        <div class="tiles">
+          {{ tile(links.caps, 'Cap purchases', 'cart') }}
+          {{ tile(links.batches, 'Production batches', 'box') }}
+        </div>
+      </section>
+      {% endif %}
+
+      {% if can_entry %}
+      <section class="stage" aria-labelledby="st-del">
+        <h2 id="st-del">Deliveries</h2>
+        <div class="tiles">
+          {{ tile(links.run, 'Log supply run', 'plus') }}
+          {% if is_admin %}{{ tile(links.logged, 'Logged deliveries', 'truck') }}{% endif %}
+        </div>
+      </section>
+
+      <section class="stage" aria-labelledby="st-pay">
+        <h2 id="st-pay">Payments</h2>
+        <div class="tiles">
+          {{ tile(links.payments, 'Record and review payments', 'card') }}
+        </div>
+      </section>
+      {% endif %}
+    </div>
+
+    {% if can_entry %}
+    <section class="stage stage-wide" aria-labelledby="st-cus">
+      <h2 id="st-cus">Customers</h2>
+      <div class="tiles tiles-row">
+        {{ tile('/customers/new', 'Add New', 'plus') }}
+        {{ tile('/customers/status', 'Update Status', 'list') }}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if can_report or is_admin %}
+    <section class="stage stage-wide" aria-labelledby="st-rev">
+      <h2 id="st-rev">Review</h2>
+      <div class="tiles tiles-row">
+        {% if can_report %}{{ tile(links.reports, 'Reports', 'chart') }}{% endif %}
+        {% if is_admin %}{{ tile(links.audit, 'Audit log', 'shield') }}{% endif %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if not (can_plant or can_entry or can_report) %}
+    <p class="muted">No role is assigned to your account <b>OR</b><br>No task is assigned for your role yet. Ask a data admin to assign one.</p>
+    {% endif %}
+  </div>
+
+  {% if snap %}
+  <aside class="snapshot" aria-labelledby="snap-h">
+    <div class="panel">
+      <h3 id="snap-h">Business snapshot</h3>
+
+      <div class="metrics">
+        {% if snap.caps %}{{ metric(snap.caps.caps_remaining, 'Caps remaining') }}{% endif %}
+        {% if snap.flow %}{{ metric(snap.flow.bottles_filled, 'Bottles filled') }}
+        {{ metric(snap.flow.bottles_delivered, 'Bottles delivered') }}{% endif %}
+        {% if snap.deliveries %}{{ metric(snap.deliveries.n, 'Deliveries logged') }}{% endif %}
+        {% if snap.customers %}{{ metric(snap.customers.n, 'Active customers') }}{% endif %}
+        {% if snap.collected %}{{ metric(snap.collected.n, 'Collected', 'Rs ') }}{% endif %}
+        {% if snap.aging %}{{ metric((snap.aging.b0 or 0) + (snap.aging.b1 or 0) + (snap.aging.b2 or 0), 'Outstanding', 'Rs ') }}{% endif %}
+      </div>
+
+      {% if snap.aging %}
+      <h3 class="snap-sub">Outstanding by age</h3>
+      <table class="snap-table">
+        <tr><th scope="row">0–30 days</th><td>Rs {{ '{:,.0f}'.format((snap.aging.b0 or 0)|float) }}</td></tr>
+        <tr><th scope="row">31–60 days</th><td>Rs {{ '{:,.0f}'.format((snap.aging.b1 or 0)|float) }}</td></tr>
+        <tr><th scope="row">61+ days</th><td>Rs {{ '{:,.0f}'.format((snap.aging.b2 or 0)|float) }}</td></tr>
+      </table>
+      {% endif %}
+
+      {% if not (snap.caps or snap.flow or snap.aging) %}
+      <p class="muted">The snapshot numbers could not be loaded. Check the server log for the reason.</p>
+      {% endif %}
+    </div>
+  </aside>
+  {% endif %}
+</div>
+{% endblock %}
