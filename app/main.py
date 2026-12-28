@@ -29,6 +29,10 @@ app.include_router(admin.router)
 app.include_router(lookups.router)
 app.include_router(customers.router)
 
+@app.api_route("/health", methods=["GET", "HEAD"])
+def health():
+    return {"status": "ok"}
+
 # Roles that may see the business snapshot on the home page
 SNAPSHOT_ROLES = {"data_admin", "analyst", "plant_supervisor"}
 
