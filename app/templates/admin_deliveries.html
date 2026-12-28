@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 {% extends "base.html" %}
 {% from "_icons.html" import save_btn, delete_btn %}
 
@@ -30,37 +29,4 @@
     </tbody>
   </table>
 </div>
-=======
-{% extends "base.html" %}
-{% from "_icons.html" import save_btn, delete_btn %}
-
-{% block content %}
-<h2>Manage deliveries</h2>
-{% if saved %}<p class="success">Delivery updated.</p>{% endif %}
-{% if deleted %}<p class="success">Delivery deleted.</p>{% endif %}
-<div class="table-wrap">
-  <table>
-    <thead><tr><th>Date</th><th>Customer</th><th>Delivered</th>
-      <th>Empties back</th><th>Unit price</th><th></th></tr></thead>
-    <tbody>
-    {% for r in rows %}
-    <tr>
-      <form method="post">
-        <td>{{ r.run_date }}</td><td>{{ r.customer }}</td>
-        <td><input type="number" min="0" name="delivered_qty" value="{{ r.delivered_qty }}" required></td>
-        <td><input type="number" min="0" name="empties_returned" value="{{ r.empties_returned }}" required></td>
-        <td><input type="number" min="0" step="0.01" name="unit_price" value="{{ r.unit_price }}" required></td>
-        
-        <td class="actions">
-        {{ save_btn('f' ~ r.delivery_id, '/admin/deliveries/' ~ r.delivery_id ~ '/update') }}
-        {{ delete_btn('f' ~ r.delivery_id, '/admin/deliveries/' ~ r.delivery_id ~ '/delete', 'Delete this delivery?') }}
-        
-        </td>
-      </form>
-    </tr>
-    {% endfor %}
-    </tbody>
-  </table>
-</div>
->>>>>>> 31cc8af (connecting database)
 {% endblock %}

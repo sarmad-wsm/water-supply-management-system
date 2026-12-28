@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 {% extends "base.html" %}
 {% block content %}
 <h1>Reports</h1>
@@ -10,17 +9,4 @@
   {% endfor %}
 </ul>
 {% endfor %}
-=======
-{% extends "base.html" %}
-{% block content %}
-<h1>Reports</h1>
-{% for group, items in groups.items() %}
-<h2>{{ group }}</h2>
-<ul class="link-list">
-  {% for item in items %}
-  <li><a href="/reports/{{ item.slug }}">{{ item.title }}</a></li>
-  {% endfor %}
-</ul>
-{% endfor %}
->>>>>>> 31cc8af (connecting database)
 {% endblock %}

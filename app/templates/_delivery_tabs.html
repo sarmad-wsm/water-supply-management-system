@@ -1,14 +1,6 @@
-<<<<<<< HEAD
 {% if 'data_admin' in user.roles %}
 <nav class="subnav" aria-label="Deliveries">
   <a href="/delivery-entry" {% if request.url.path == '/delivery-entry' %}class="active" aria-current="page"{% endif %}>Log supply run</a>
   <a href="/delivery-entry/logged" {% if request.url.path == '/delivery-entry/logged' %}class="active" aria-current="page"{% endif %}>Logged deliveries</a>
 </nav>
-=======
-{% if 'data_admin' in user.roles %}
-<nav class="subnav" aria-label="Deliveries">
-  <a href="/delivery-entry" {% if request.url.path == '/delivery-entry' %}class="active" aria-current="page"{% endif %}>Log supply run</a>
-  <a href="/delivery-entry/logged" {% if request.url.path == '/delivery-entry/logged' %}class="active" aria-current="page"{% endif %}>Logged deliveries</a>
-</nav>
->>>>>>> 31cc8af (connecting database)
 {% endif %}
