@@ -1,7 +1,7 @@
 # Water Supply Management System
 FastAPI, PostgreSQL and Jinja. All data is made up.
 
-**Live demo:** ADD_LINK (the first load can take about a minute)
+**Live demo:** https://water-supply-management-system-th43.onrender.com/login (the first load can take about a minute)
 
 Password for every demo login: `demo1234`
 
