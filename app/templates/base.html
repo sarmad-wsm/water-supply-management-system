@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!doctype html>
 <html lang="en">
 <head>
@@ -35,4 +36,43 @@
     {% block content %}{% endblock %}
   </main>
 </body>
+=======
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Water Supply Admin{% endblock %}</title>
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', path='favi-32.png') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css?v=5">
+</head>
+<body>
+  {% if user %}
+  <header class="topbar">
+    <a class="brand" href="/">{{ user.roles | map('replace', '_', ' ') | map('title') | join(' & ') or 'Water Supply Admin' }}</a>
+    <div class="who">
+      <span>{{ user.name }}</span>
+      <form method="post" action="/logout">
+        <button class="link logout-btn" type="submit" title="Log out" aria-label="Log out">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        </button>
+      </form>
+    </div>
+  </header>
+  {% endif %}
+
+  <main class="{% if user %}page{% else %}centered{% endif %}">
+    {% if user and request.url.path != '/' %}
+    <a class="back-home" href="/">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Back
+    </a>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+>>>>>>> 31cc8af (connecting database)
 </html>

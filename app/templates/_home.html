@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 {# Icon + tile macros for the home page. Icons are simple line drawings (Feather style, MIT). #}
 {% macro icon(name) -%}
 <svg class="ico" width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -25,4 +26,33 @@
 
 {% macro tile(href, label, name) -%}
 <a class="tile" href="{{ href }}">{{ icon(name) }}<span>{{ label }}</span></a>
+=======
+{# Icon + tile macros for the home page. Icons are simple line drawings (Feather style, MIT). #}
+{% macro icon(name) -%}
+<svg class="ico" width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+{% if name == 'cart' -%}
+  <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+  <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+{%- elif name == 'box' -%}
+  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+  <path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/>
+{%- elif name == 'truck' -%}
+  <path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+{%- elif name == 'plus' -%}
+  <circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/>
+{%- elif name == 'list' -%}
+  <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
+{%- elif name == 'card' -%}
+  <rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/>
+{%- elif name == 'chart' -%}
+  <path d="M12 20V10M18 20V4M6 20v-4"/>
+{%- elif name == 'shield' -%}
+  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+{%- endif %}
+</svg>
+{%- endmacro %}
+
+{% macro tile(href, label, name) -%}
+<a class="tile" href="{{ href }}">{{ icon(name) }}<span>{{ label }}</span></a>
+>>>>>>> 31cc8af (connecting database)
 {%- endmacro %}

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 name: Reset demo data
 
 on:
@@ -5,12 +6,25 @@ on:
     - cron: "0 19 * * *"
   workflow_dispatch:
 
+=======
+name: Reset demo database
+on:
+  schedule:
+    - cron: "0 21 * * *"   # 02:00 Pakistan time
+  workflow_dispatch:
+>>>>>>> 31cc8af (connecting database)
 jobs:
   reset:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+<<<<<<< HEAD
       - name: Reset database
         env:
           OWNER_DATABASE_URL: ${{ secrets.OWNER_DATABASE_URL }}
         run: psql "$OWNER_DATABASE_URL" -v ON_ERROR_STOP=1 --single-transaction -f db/reset.sql
+=======
+      - run: psql "$DB" --single-transaction -f db/reset.sql
+        env:
+          DB: ${{ secrets.OWNER_DATABASE_URL }}
+>>>>>>> 31cc8af (connecting database)
