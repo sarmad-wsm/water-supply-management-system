@@ -1,0 +1,16 @@
+name: Reset demo data
+
+on:
+  schedule:
+    - cron: "0 19 * * *"
+  workflow_dispatch:
+
+jobs:
+  reset:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reset database
+        env:
+          OWNER_DATABASE_URL: ${{ secrets.OWNER_DATABASE_URL }}
+        run: psql "$OWNER_DATABASE_URL" -v ON_ERROR_STOP=1 --single-transaction -f db/reset.sql
