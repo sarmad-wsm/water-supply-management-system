@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 {% from "_icons.html" import save_btn, delete_btn %}
 
 {% macro alerts(done) %}
@@ -67,74 +66,4 @@
   });
 })();
 </script>
-=======
-{% from "_icons.html" import save_btn, delete_btn %}
-
-{% macro alerts(done) %}
-{% if done == 'saved' %}<p class="success">Changes saved.</p>{% endif %}
-{% if done == 'deleted' %}<p class="success">Record deleted.</p>{% endif %}
-{% if done == 'failed' %}<p class="error">The database rejected that change. Check the values and any linked records.</p>{% endif %}
-{% if done == 'stock' %}<p class="error">Not changed: it would leave the cap stock below zero.</p>{% endif %}
-{% endmacro %}
-
-{% macro pager(prev_url, next_url) %}
-{% if prev_url or next_url %}<p class="toolbar">
-  {% if prev_url %}<a class="btn btn-outline" href="{{ prev_url }}">Previous</a>{% endif %}
-  {% if next_url %}<a class="btn btn-outline" href="{{ next_url }}">Next</a>{% endif %}
-</p>{% endif %}
-{% endmacro %}
-
-{% macro row_actions(form_id, base, back, message) %}
-<td class="actions">
-  <form id="{{ form_id }}" method="post"><input type="hidden" name="back" value="{{ back }}"></form>
-  {{ save_btn(form_id, base ~ '/update') }}
-  {{ delete_btn(form_id, base ~ '/delete', message) }}
-</td>
-{% endmacro %}
-
-{% macro numbered_pager(pg) %}
-{% if pg.total %}
-<p class="toolbar">
-  Showing {{ pg.first }}–{{ pg.last }} of {{ pg.total }} · Page {{ pg.page }} of {{ pg.pages }}
-</p>
-{% endif %}
-{% if pg.pages > 1 %}
-<p class="toolbar">
-  {% if pg.prev_url %}<a class="btn btn-outline" href="{{ pg.prev_url }}">Previous</a>{% endif %}
-  {% for it in pg["items"] %}
-    {% if it is none %}<span>…</span>
-    {% elif it.current %}<span class="btn">{{ it.n }}</span>
-    {% else %}<a class="btn btn-outline" href="{{ it.url }}">{{ it.n }}</a>{% endif %}
-  {% endfor %}
-  {% if pg.next_url %}<a class="btn btn-outline" href="{{ pg.next_url }}">Next</a>{% endif %}
-</p>
-{% endif %}
-{% endmacro %}
-
-{% macro region_customer_filter(regions, customers, region_id, customer_id) %}
-<label>Region <select name="filter_region">
-  <option value="">All regions</option>
-  {% for r in regions %}<option value="{{ r.region_id }}" {{ 'selected' if r.region_id == region_id }}>{{ r.name }}</option>{% endfor %}
-</select></label>
-<label>Customer <select name="customer">
-  <option value="">All customers</option>
-  {% for c in customers %}<option value="{{ c.customer_id }}" {{ 'selected' if c.customer_id == customer_id }}>{{ c.name }}</option>{% endfor %}
-</select></label>
-<script>
-(function () {
-  const region = document.querySelector('select[name="filter_region"]');
-  const customer = document.querySelector('select[name="customer"]');
-  region.addEventListener('change', async () => {
-    const url = '/api/customers' + (region.value ? '?region_id=' + region.value : '');
-    try {
-      const res = await fetch(url, { credentials: 'same-origin' });
-      if (!res.ok) return;
-      const rows = await res.json();
-      customer.replaceChildren(new Option('All customers', ''));
-      rows.forEach(c => customer.add(new Option(c.name, c.customer_id)));
-    } catch (e) { /* leave the list as it was */ }
-  });
-})();
-</script>
->>>>>>> 31cc8af (connecting database)
 {% endmacro %}

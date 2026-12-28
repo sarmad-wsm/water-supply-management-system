@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 {% extends "base.html" %}
 {% block content %}
 {% include "_delivery_tabs.html" %}
@@ -54,61 +53,4 @@
   <button type="submit">Save run</button>
 </form>
 {% endif %}
-=======
-{% extends "base.html" %}
-{% block content %}
-{% include "_delivery_tabs.html" %}
-<h2>Log supply run</h2>
-{% if saved %}<p class="success">Run saved.</p>{% endif %}
-{% if error %}<p class="error">{{ error }}</p>{% endif %}
-
-<form method="get" action="/delivery-entry" class="panel row">
-  <label>Date <input type="date" name="run_date" value="{{ run_date }}" required></label>
-  <label>Driver
-    <select name="driver_id" required>
-      {% for d in drivers %}
-      <option value="{{ d.employee_id }}" {{ 'selected' if d.employee_id == driver_id }}>{{ d.name }}</option>
-      {% endfor %}
-    </select>
-  </label>
-  <fieldset><legend>Regions covered</legend>
-    {% for r in regions %}
-    <label><input type="checkbox" name="region_id" value="{{ r.region_id }}"
-      {{ 'checked' if r.region_id in selected_regions }}> {{ r.name }}</label>
-    {% endfor %}
-  </fieldset>
-  <button type="submit">Load customers</button>
-</form>
-
-{% if customers %}
-<form method="post" action="/delivery-entry">
-  <input type="hidden" name="run_date" value="{{ run_date }}">
-  <input type="hidden" name="driver_id" value="{{ driver_id }}">
-  {% for rid in selected_regions %}<input type="hidden" name="region_id" value="{{ rid }}">{% endfor %}
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr><th>Region</th><th>Customer</th><th>Price</th><th>Delivered</th>
-            <th>Empties back</th><th>Cash/payment</th><th>Method</th></tr>
-      </thead>
-      <tbody>
-        {% for c in customers %}
-        <tr>
-          <td>{{ c.region_name }}</td><td>{{ c.name }}</td><td>{{ c.price }}</td>
-          <td><input type="number" min="0" name="qty_{{ c.customer_id }}" placeholder="0" aria-label="Delivered for {{ c.name }}"></td>
-          <td><input type="number" min="0" name="empties_{{ c.customer_id }}" placeholder="0" aria-label="Empties back from {{ c.name }}"></td>
-          <td><input type="number" min="0" step="0.01" name="pay_{{ c.customer_id }}" aria-label="Payment from {{ c.name }}"></td>
-          <td><select name="method_{{ c.customer_id }}" aria-label="Payment method for {{ c.name }}">
-            {% for m in methods %}<option>{{ m }}</option>{% endfor %}
-          </select></td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
-  <p class="hint">Clear the Delivered box for any customer who wasn't served.</p>
-  <button type="submit">Save run</button>
-</form>
-{% endif %}
->>>>>>> 31cc8af (connecting database)
 {% endblock %}
